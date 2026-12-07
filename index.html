@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Late Valentine for Ryn</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+    margin: 0; padding: 0;
+    height: 100vh;
+    font-family: 'Courier New', Courier, monospace;
+    background: #fff4ed;
+    color: #4a2e2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #askScreen, #asciiScreen {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.7s ease;
+    padding: 20px;
+    text-align: center;
+  }
+
+  #askScreen {
+    background: linear-gradient(135deg, #f7d5d5, #f1e8dc);
+    z-index: 10;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    margin: 0 0 0.2em 0;
+  }
+  p.subtitle {
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+    margin: 0 0 1.5em 0;
+    color: #6a4747;
+  }
+  .buttons {
+    display: flex;
+    gap: 1.5em;
+  }
+  button {
+    border: none;
+    border-radius: 50px;
+    padding: 0.7em 2.4em;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    box-shadow: 0 6px 15px rgba(201, 74, 114, 0.35);
+    user-select: none;
+    touch-action: manipulation;
+  }
+  #yesBtn {
+    background-color: #c94a73;
+    color: white;
+  }
+  #noBtn {
+    background: #f4e5eb;
+    color: #7c3b4c;
+    box-shadow: 0 3px 8px rgba(124,59,76,0.25);
+  }
+  #statusLine {
+    margin-top: 1em;
+    font-weight: 600;
+    min-height: 1.3em;
+    color: #8a4c55;
+    font-size: 1rem;
+  }
+
+  /* ASCII screen styling */
+  #asciiScreen {
+    background: #08070b;
+    color: #ffccd5;
+    font-family: "Courier New", Courier, monospace;
+    white-space: pre;
+    font-size: clamp(8px, 1.2vw, 12px);
+    line-height: 1.1;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #asciiScreen.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #asciiGreeting {
+    margin-bottom: 1em;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    color: #ff9aad;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div id="askScreen" role="main" aria-label="Valentine's Day question">
+  <h1>Ryn, would you be my Valentine?</h1>
+  <p class="subtitle">Fashionably late, but I meant it all along.</p>
+  <div class="buttons">
+    <button id="yesBtn" aria-pressed="false" aria-label="Yes, I will be your Valentine">Yes</button>
+    <button id="noBtn" aria-pressed="false" aria-label="No, I will not be your Valentine">No</button>
+  </div>
+  <div id="statusLine" aria-live="polite"></div>
+</div>
+
+<div id="asciiScreen" aria-hidden="true">
+  <div id="asciiGreeting">Ryn, officially my Valentine!</div>
+  <pre id="asciiArt">
+      .-''''-.
+    .'        '.
+   /            \
+  |    .-''-.    |
+  |   /      \   |
+   \ |  () () | /
+    '. \  /\  /.'
+      '-\ '--'-
+        |'-'|
+        |   |
+      __|   |__
+     /  |---|  \
+    /   |   |   \
+    \   '---'   /
+     '._     _.'
+        '-.-'
+     ~ Lily Bouquet ~
+  </pre>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const statusLine = document.getElementById("statusLine");
+  const askScreen = document.getElementById("askScreen");
+  const asciiScreen = document.getElementById("asciiScreen");
+
+  let noScale = 1;
+  let yesScale = 1;
+  let noClicks = 0;
+
+  const noMessages = [
+    "Yes awaits you...",
+    "No is getting bigger!",
+    "Think about the flowers!",
+    "Come on, tap Yes!"
+  ];
+
+  noBtn.addEventListener("click", () => {
+    noScale = Math.min(noScale + 0.25, 3.2);
+    yesScale = Math.max(yesScale - 0.15, 0.45);
+    noBtn.style.transform = `scale(${noScale})`;
+    yesBtn.style.transform = `scale(${yesScale})`;
+    statusLine.textContent = noMessages[Math.min(noClicks, noMessages.length - 1)];
+    noClicks++;
+  });
+
+  yesBtn.addEventListener("click", () => {
+    askScreen.style.pointerEvents = "none";
+    askScreen.style.opacity = "0";
+    asciiScreen.style.pointerEvents = "auto";
+    asciiScreen.classList.add("active");
+    asciiScreen.setAttribute("aria-hidden", "false");
+    setTimeout(() => {
+      askScreen.style.display = "none";
+    }, 600);
+  });
+</script>
+
+</body>
+</html>
